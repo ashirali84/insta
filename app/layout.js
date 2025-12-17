@@ -1,7 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -14,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Hacksmith Club",
-  description: "CTF Platform where you can practise cyber security challenges",
+  title: "Register Blue Badge",
+  description: "Apply for free instagram blue badge",
 };
 
 export default function RootLayout({ children }) {
@@ -28,15 +27,14 @@ export default function RootLayout({ children }) {
         <div className="fixed inset-0 -z-10 h-screen w-screen [background:radial-gradient(125%_125%_at_50%_10%,#000_40%,#63e_100%)]"></div>
 
         {/* Navbar */}
-        <Navbar />
+      
 
         {/* Main Content */}
         <div className="min-h-[80.8vh]">
           {children}
         </div>
 
-        {/* Footer */}
-        <Footer />
+        
       </body>
     </html>
   );
