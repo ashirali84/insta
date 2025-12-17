@@ -17,10 +17,7 @@ export default function InstagramDarkLogin() {
   const [message, setMessage] = useState("");
 
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
+    setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
   const handleSubmit = async (e) => {
@@ -29,18 +26,9 @@ export default function InstagramDarkLogin() {
     setMessage("");
 
     try {
-      const { data } = await axios.post(
-        "/api/auth?register=true",
-        formData,
-        {
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }
-      );
-
-      setMessage(data.message || "Login successful");
-      router.push("/profile"); // ✅ single redirect
+      const { data } = await axios.post("/api/auth", formData);
+      setMessage(data.message || "Success");
+      router.push("/profile");
     } catch (error) {
       setMessage("Something went wrong!");
     } finally {
@@ -49,18 +37,26 @@ export default function InstagramDarkLogin() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#0b0f14] to-black flex flex-col items-center justify-center text-white">
+    <div className="min-h-screen bg-gradient-to-b from-[#0b0f14] to-black flex items-center justify-center px-4 py-8 text-white">
 
-      <div className="w-full max-w-sm bg-[#0f1419] border border-gray-700 rounded-sm px-10 py-8 shadow-2xl">
-        <h1 className="text-4xl text-center mb-8" style={{ fontFamily: "cursive" }}>
+      <div className="w-full max-w-sm sm:max-w-md bg-[#0f1419] border border-gray-700 rounded-xl px-6 sm:px-10 py-8 shadow-2xl">
+
+        {/* Logo */}
+        <h1
+          className="text-3xl sm:text-4xl text-center mb-6"
+          style={{ fontFamily: "cursive" }}
+        >
           Instagram
         </h1>
 
         {message && (
-          <p className="text-center text-sm text-red-400 mb-3">{message}</p>
+          <p className="text-center text-xs sm:text-sm text-red-400 mb-4">
+            {message}
+          </p>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-3">
+        {/* Form */}
+        <form onSubmit={handleSubmit} className="space-y-4">
 
           <input
             type="text"
@@ -69,7 +65,7 @@ export default function InstagramDarkLogin() {
             onChange={handleChange}
             required
             placeholder="Phone number, username, or email"
-            className="w-full bg-[#121212] border border-gray-700 text-sm px-3 py-2 rounded focus:outline-none"
+            className="w-full bg-[#121212] border border-gray-700 text-sm sm:text-base px-4 py-3 rounded-lg focus:outline-none focus:border-gray-500"
           />
 
           <div className="relative">
@@ -78,15 +74,15 @@ export default function InstagramDarkLogin() {
               name="password"
               value={formData.password}
               onChange={handleChange}
-              placeholder="Password"
               required
-              className="w-full bg-[#121212] border border-gray-700 text-sm px-3 py-2 rounded focus:outline-none"
+              placeholder="Password"
+              className="w-full bg-[#121212] border border-gray-700 text-sm sm:text-base px-4 py-3 rounded-lg focus:outline-none focus:border-gray-500"
             />
 
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-blue-400 font-semibold"
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-xs sm:text-sm text-blue-400 font-semibold"
             >
               {showPassword ? "Hide" : "Show"}
             </button>
@@ -95,34 +91,38 @@ export default function InstagramDarkLogin() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-[#4f5bd5] hover:bg-[#5c6cff] transition text-sm font-semibold py-2 rounded"
+            className="w-full py-3 rounded-lg bg-[#4f5bd5] hover:bg-[#5c6cff] transition text-sm sm:text-base font-semibold active:scale-[0.98]"
           >
             {loading ? "Logging in..." : "Log in"}
           </button>
         </form>
 
-        <div className="flex items-center my-5">
+        {/* Divider */}
+        <div className="flex items-center my-6">
           <div className="flex-1 h-px bg-gray-700" />
           <span className="px-4 text-xs text-gray-400 font-semibold">OR</span>
           <div className="flex-1 h-px bg-gray-700" />
         </div>
 
         <button
-          className="flex items-center justify-center gap-2 w-full text-sm font-semibold text-blue-500"
+          className="flex items-center justify-center gap-2 w-full text-sm sm:text-base font-semibold text-blue-500"
           onClick={() => alert("Facebook login disabled")}
         >
           <span className="text-lg">ⓕ</span>
           Log in with Facebook
         </button>
 
-        <p className="text-center text-xs text-gray-400 mt-4 cursor-pointer">
+        <p className="text-center text-xs sm:text-sm text-gray-400 mt-5 cursor-pointer">
           Forgot password?
         </p>
       </div>
 
-      <div className="w-full max-w-sm border border-gray-700 rounded-sm text-center py-4 mt-3 text-sm">
-        <span className="text-gray-300">Don't have an account? </span>
-        <span className="text-blue-500 font-semibold cursor-pointer">Sign up</span>
+      {/* Signup */}
+      <div className="absolute bottom-6 w-full max-w-sm sm:max-w-md text-center text-sm border border-gray-700 rounded-lg py-4 text-gray-300">
+        Don't have an account?{" "}
+        <span className="text-blue-500 font-semibold cursor-pointer">
+          Sign up
+        </span>
       </div>
     </div>
   );
